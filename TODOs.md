@@ -1,3 +1,3 @@
 #Things to do
-Implement BUTLA
-Merge RTI+
+* Implement BUTLA
+* Merge RTI+
