@@ -4,7 +4,7 @@ This is a list of algorithms that are included in SADL. Each algorithm will lear
 In the following each algorithm is briefly described and details about the usage and parameters are given.
 
 ## Content ##
-1. [RTI+](#rti+)
+1. [RTI+](#rti)
 
 TODO: Add other algorithms
 
