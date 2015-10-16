@@ -26,28 +26,22 @@ Additionally the learning behavior of RTI+ can be influenced with the following 
 
 **`-greedy`**  Performs RTI+ within a greedy wrapper that may lead to better models but also increases computation time significantly.
 
-**`-lrt`**  Uses the Likelihood Ratio Test (LRT) as evidence measure during training. This is the default setting.
+**`-em <evidence_measure>`**  Sets the evidence measure for deciding on which operations to perform on the PDRTA to be trained. Possible arguments are:
+- **`LRT`**  Uses the Likelihood Ratio Test (LRT) as evidence measure during training. This is the default setting.
+- **`LRT_ADV`**  Uses the Likelihood Ratio Test (LRT) as evidence measure with advanced pooling during training.
+- **`NAIVE_LRT`**  Uses a naive version of the Likelihood Ratio Test (LRT) without using the pooling strategy. Therefore it may lead to worse results.
+- **`FM`**  Uses the Fisher's Method (FM) as evidence measure during training.
+- **`FM_ADV`**  Uses the Fisher's Method (FM) as evidence measure with advanced pooling during training.
 
-**`-lrt_adv`**  Uses the Likelihood Ratio Test (LRT) as evidence measure with advanced pooling during training.
+**`-ida <statistical_measure>`**  Sets the measure to be use for interval distribution analysis (IDA). Possible arguments are:
+- **`DISABLED`**  Does not perform IDA during training. This is the default setting.
+- **`ALL_BORDER`**  Performs the distribution analysis removing all empty gaps in the border areas of intervals.
+- **`ALL`**  Performs the distribution analysis removing all empty gaps in intervals.
+- **`MAD_BORDER`**  Performs the distribution analysis removing empty gaps that are too large after the statistical MAD measure in the border areas of intervals.
+- **`MAD`**  Performs the distribution analysis removing empty gaps that are too large after the statistical MAD measure in intervals.
+- **`OUTLIER_BORDER`**  Performs the distribution analysis removing empty gaps that are too large after the statistical outlier detection in the border areas of intervals.
+- **`OUTLIER`**  Performs the distribution analysis removing empty gaps that are too large after the statistical outlier detection in intervals.
 
-**`-naive_lrt`**  Uses a naive version of the Likelihood Ratio Test (LRT) without using the pooling strategy. Therefore it may lead to worse results.
+**`-bop <string>`**  This parameter is for experts only! The String is a tripple over the characters `A` and `O` and defines the boolean operators used in the pooling strategy. `A` stands for the AND operator while `O` stands for the OR operator. The first character in the tripple is used for pooling itself. The second character is used for pool discarding and the third one for calculation interruption. The default setting is `'AAA'`. This parameter does not affect the algorithm when `-naive_lrt` is used.
 
-**`-fm`**  Uses the Fisher's Method (FM) as evidence measure during training.
-
-**`-fm_adv`**  Uses the Fisher's Method (FM) as evidence measure with advanced pooling during training.
-
-**`-da_all_border`**  Performs the distribution analysis removing all empty gaps in the border areas of intervals.
-
-**`-da_all`**  Performs the distribution analysis removing all empty gaps in intervals.
-
-**`-da_mad_border`**  Performs the distribution analysis removing empty gaps that are too large after the statistical MAD measure in the border areas of intervals.
-
-**`-da_mad`**  Performs the distribution analysis removing empty gaps that are too large after the statistical MAD measure in intervals.
-
-**`-da_outlier_border`**  Performs the distribution analysis removing empty gaps that are too large after the statistical outlier detection in the border areas of intervals.
-
-**`-da_outlier`**  Performs the distribution analysis removing empty gaps that are too large after the statistical outlier detection in intervals.
-
-**`-bop [STRING]`**  This parameter is for experts only! The String is a tripple over the characters `A` and `O` and defines the boolean operators used in the pooling strategy. `A` stands for the AND operator while `O` stands for the OR operator. The first character in the tripple is used for pooling itself. The second character is used for pool discarding and the third one for calculation interruption. The default setting is `'AAA'`. This parameter does not affect the algorithm when `-naive_lrt` is used.
-
-**`-steps [DIRECTORY]`**  This will create visual images of the PDRTA after each training step in the given directory. This parameter requires a working installation of the graph visualization software [Graphvis](http://www.graphviz.org/).
+**`-steps <directory>`**  This will create visual images of the PDRTA after each training step in the given directory. This parameter requires a working installation of the graph visualization software [Graphvis](http://www.graphviz.org/).
